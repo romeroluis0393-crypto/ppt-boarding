@@ -452,7 +452,7 @@ en:{
   cage:'Kennel', wood:'Wood', rec2:'Rec 2', rec1:'Rec 1', large:'Large', catk:'Cat kennel',
   z_small:'Small kennels', z_wood:'Wood kennels', z_rec2:'Rec 2', z_rec1:'Rec 1', z_large:'Large kennels', z_cats:'Cat kennels',
   z_rec1_note:"Lucy's dogs · max 2 free spaces by pairing them", z_large_note:'last resort', z_cats_note:'each one can take one extra cat if needed',
-  h_small:'small', h_small2:'up to 2 small', h_upto2:'up to 2', h_j4:'4 small · 2 medium · 1 medium + 2 small', h_wood:'up to large', h_rec2:'1 XL or 2', h_large:'any size', h_cat:n=>n===1?'1 cat':`${n===3?'2 or 3':'up to '+n} cats`, h_off:'not in use',
+  h_small:'small', h_small2:'up to 2 small', h_upto2:'up to 2', h_j4:'4 small · 2 medium · 1 medium + 2 small', h_wood:'1 up to large · or up to 3 small', h_rec2:'1 XL or 2', h_large:'any size', h_cat:n=>n===1?'1 cat':`${n===3?'2 or 3':'up to '+n} cats`, h_off:'not in use',
   sizes:{P:'Small',M:'Medium',G:'Large',XG:'Extra large'}, sl:{P:'S',M:'M',G:'L',XG:'XL'},
   wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wdl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -496,11 +496,11 @@ en:{
   cancel_stay:'Cancel stay', cancel_q:'Cancel this stay?', yes_cancel:'Yes, cancel', cancelled:'Stay cancelled', close:'Close',
   move_to:'Move to another kennel', move:'Move', moved:c=>`Moved to ${c}`, no_other:'No other kennel fits these dates.',
   m_family:'Another family is in that kennel those nights',
-  sz_warn:'Some dogs are bigger than that kennel allows', sz_only:'The number of animals is fine. Only do it if they fit well.', sz_btn:'Put here anyway: it fits',
+  sz_warn:'Check the size: not what that kennel usually takes', sz_only:'The number of animals is fine. Only do it if they fit well.', sz_btn:'Put here anyway: it fits',
   place_q:(a,c)=>`Are you sure you want to put ${a} in ${c}?`, place_q_with:(a,c,o)=>`Are you sure you want to put ${a} in ${c} with ${o}?`,
   place_q_big:(a,c,o,pl)=>`Are you sure you want to put ${a} in ${c} with ${o}, which ${pl?'are':'is'} bigger than the kennel allows?`,and_a:' and ', sep_a:', ',sz_big:(n,pl)=>`${n} ${pl?'are':'is'} bigger than the kennel allows.`, oth_fam:(n,pl,f)=>`${n} ${pl?'are':'is'} from another family (${f}).`,
   sz_yes:'Yes, put it here', both_btn:'Put here anyway', both_yes:'Yes, save it like this',
-  sz_tag:'bigger than the kennel', sz_dt:'Bigger than the kennel', sz_line:(p,pl,c)=>`${p} ${pl?'are':'is'} bigger than ${c} allows`, sz_saved:c=>`Put in ${c} (bigger than the kennel)`, lg_szok:'bigger than the kennel',
+  sz_tag:'confirm size', sz_dt:'Size approved by hand', sz_line:(p,pl,c)=>`${p} ${pl?'are':'is'} bigger than ${c} allows`, sz_share_line:(p,c)=>`${p} share ${c}`, sz_saved:c=>`Put in ${c} (size approved by hand)`, lg_szok:'size approved by hand',
   mix_only:'Everything else fits. Only put them together if they get on.', mix_btn:'Put together anyway: they get on',
   mix_q:(a,b,c)=>`Are you sure you want to put ${a} with ${b} in ${c}?`, mix_fam:(p,f)=>`${p} (${f})`, mix_yes:'Yes, put them together', and:' and ',
   mix_tag:'other family', mix_dt:'Shared kennel', mix_with:(p,f)=>`with ${p} (${f})`, mix_dec:(w,at)=>`decided by ${w}${at?` · ${at}`:''}`,
@@ -548,7 +548,7 @@ es:{
   cage:'Jaula', wood:'Madera', rec2:'Rec 2', rec1:'Rec 1', large:'Grande', catk:'Jaula gato',
   z_small:'Pequeños', z_wood:'Madera', z_rec2:'Rec 2', z_rec1:'Rec 1', z_large:'Grandes', z_cats:'Jaulas de gatos',
   z_rec1_note:'perros de Lucy · máx. 2 huecos juntándolos', z_large_note:'último recurso', z_cats_note:'en cada una cabe un gato de más si hace falta',
-  h_small:'pequeño', h_small2:'hasta 2 pequeños', h_upto2:'hasta 2', h_j4:'4 pequeños · 2 medianos · 1 mediano + 2 pequeños', h_wood:'hasta grande', h_rec2:'1 XG o 2', h_large:'cualquier tamaño', h_cat:n=>n===1?'1 gato':`${n===3?'2 o 3':'hasta '+n} gatos`, h_off:'no se usa',
+  h_small:'pequeño', h_small2:'hasta 2 pequeños', h_upto2:'hasta 2', h_j4:'4 pequeños · 2 medianos · 1 mediano + 2 pequeños', h_wood:'1 hasta grande · o hasta 3 pequeños', h_rec2:'1 XG o 2', h_large:'cualquier tamaño', h_cat:n=>n===1?'1 gato':`${n===3?'2 o 3':'hasta '+n} gatos`, h_off:'no se usa',
   sizes:{P:'Pequeño',M:'Mediano',G:'Grande',XG:'Muy grande'}, sl:{P:'P',M:'M',G:'G',XG:'XG'},
   wd:['dom','lun','mar','mié','jue','vie','sáb'], wdl:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
   mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
@@ -592,11 +592,11 @@ es:{
   cancel_stay:'Cancelar estancia', cancel_q:'¿Cancelar esta estancia?', yes_cancel:'Sí, cancelar', cancelled:'Estancia cancelada', close:'Cerrar',
   move_to:'Mover a otra jaula', move:'Mover', moved:c=>`Movida a ${c}`, no_other:'Ninguna otra jaula cabe en estas fechas.',
   m_family:'En esa jaula hay otra familia esas noches',
-  sz_warn:'Hay perros más grandes de lo que admite esa jaula', sz_only:'El número de animales está bien. Hazlo solo si caben bien.', sz_btn:'Poner igualmente: cabe bien',
+  sz_warn:'Revisa el tamaño: no es lo habitual en esa jaula', sz_only:'El número de animales está bien. Hazlo solo si caben bien.', sz_btn:'Poner igualmente: cabe bien',
   place_q:(a,c)=>`¿Seguro que quieres poner a ${a} en ${c}?`, place_q_with:(a,c,o)=>`¿Seguro que quieres poner a ${a} en ${c} con ${o}?`,
   place_q_big:(a,c,o,pl)=>`¿Seguro que quieres poner a ${a} en ${c} con ${o}, que ${pl?'son más grandes':'es más grande'} de lo que admite la jaula?`,and_a:' y a ', sep_a:', a ',sz_big:(n,pl)=>`${n} ${pl?'son más grandes':'es más grande'} de lo que admite la jaula.`, oth_fam:(n,pl,f)=>`${n} ${pl?'son':'es'} de otra familia (${f}).`,
   sz_yes:'Sí, ponerlo aquí', both_btn:'Poner igualmente', both_yes:'Sí, guardar así',
-  sz_tag:'más grande que la jaula', sz_dt:'Más grande que la jaula', sz_line:(p,pl,c)=>`${p} ${pl?'son más grandes':'es más grande'} de lo que admite ${c}`, sz_saved:c=>`Puesto en ${c} (más grande que la jaula)`, lg_szok:'más grande que la jaula',
+  sz_tag:'confirmar tamaño', sz_dt:'Tamaño aprobado a mano', sz_line:(p,pl,c)=>`${p} ${pl?'son más grandes':'es más grande'} de lo que admite ${c}`, sz_share_line:(p,c)=>`${p} comparten ${c}`, sz_saved:c=>`Puesto en ${c} (tamaño aprobado a mano)`, lg_szok:'tamaño aprobado a mano',
   mix_only:'Todo lo demás está bien. Júntalos solo si se llevan bien.', mix_btn:'Juntar igualmente: se llevan bien',
   mix_q:(a,b,c)=>`¿Seguro que quieres juntar a ${a} con ${b} en ${c}?`, mix_fam:(p,f)=>`${p} (familia ${f})`, mix_yes:'Sí, juntarlos', and:' y ',
   mix_tag:'otra familia', mix_dt:'Jaula compartida', mix_with:(p,f)=>`con ${p} (familia ${f})`, mix_dec:(w,at)=>`lo decidió ${w}${at?` · ${at}`:''}`,
@@ -683,7 +683,9 @@ const K=o=>{const c=Object.assign({sp:'dog',pair:[],max:1,tier:1},o);if(c.normal
 /* J4 counts by space: 4 spaces · small = 1, medium = 2 (4 small, 2 medium, or 1 medium + 2 small).
    A bigger dog put there by hand (size exception) takes all 4 spaces, so it goes alone. */
 K({id:'J4',zone:'small',n:4,sizes:['P','M'],pair:['P','M'],max:4,space:4,hint:'h_j4'});
-for(let i=1;i<=6;i++)K({id:'M'+i,zone:'wood',n:i,sizes:['P','M','G'],hint:'h_wood'});
+/* wood kennels: 1 dog up to large, or up to 3 small together. Sharing with a medium, large or XL dog only by hand, with the size confirmation.
+   Suggestions keep one dog per kennel and only put small dogs (same family) together when nothing else is free. */
+for(let i=1;i<=6;i++)K({id:'M'+i,zone:'wood',n:i,sizes:['P','M','G'],pair:['P'],max:3,solo:true,hint:'h_wood'});
 K({id:'R2',zone:'rec2',n:0,sizes:ALL,pair:['P','M','G'],max:2,tier:2,hint:'h_rec2'});
 for(let i=1;i<=4;i++)K({id:'R1-'+i,zone:'rec1',n:i,sizes:['P','M','G'],tier:3,res:LUCY[i-1]});
 for(let i=1;i<=6;i++)K({id:'G'+i,zone:'large',n:i,sizes:ALL,pair:i>=5?['P','M','G']:[],max:i>=5?2:1,tier:4,hint:i>=5?'h_upto2':'h_large'});
@@ -863,15 +865,17 @@ const bLone=b=>b.pets?bPets(b).some(isLone):!!b.lone;      /* real booking → i
 /* the dogs in kennel c during [s,e) — movers (pet-like {name,size}) plus the stays already there — and which are too big */
 function overIn(c,movers,s,e,exclude){
   const oth=bookings.filter(o=>o.id!==exclude&&o.cage===c.id&&o.start<e&&o.end>s);
-  const all=movers.concat(oth.flatMap(bPets)),shared=all.length>1;
-  return {oth,over:c.sp!=='dog'?[]:all.filter(p=>!c.sizes.includes(p.size)||(shared&&!c.pair.includes(p.size)))};
+  const all=movers.concat(oth.flatMap(bPets)),shared=all.length>1,dog=c.sp==='dog';
+  const big=dog?all.filter(p=>!c.sizes.includes(p.size)):[];                                   /* a size the kennel does not take */
+  const share=dog&&shared?all.filter(p=>c.sizes.includes(p.size)&&!c.pair.includes(p.size)):[];   /* fine alone, not when sharing */
+  return {oth,all,big,share,over:big.concat(share)};
 }
 const sizeOver=b=>overIn(CAGE[b.cage],bPets(b),b.start,b.end,b.id).over.length>0;
 /* the approval that covers stay b's kennel (its own, or one of the stays it shares with) and the dogs it covers */
 function sizeInfo(b){
-  const {oth,over}=overIn(CAGE[b.cage],bPets(b),b.start,b.end,b.id);
-  const src=b.sizeOk?b:oth.find(o=>o.sizeOk);
-  return src&&over.length?{src,over}:null;
+  const x=overIn(CAGE[b.cage],bPets(b),b.start,b.end,b.id);
+  const src=b.sizeOk?b:x.oth.find(o=>o.sizeOk);
+  return src&&x.over.length?Object.assign({src},x):null;
 }
 /* kennels that count by space (J4): small = 1, medium = 2; a size it does not take (only by hand) fills it */
 const SPACE={P:1,M:2};
@@ -957,24 +961,25 @@ const petSz=p=>`${esc(p.name)} (${T.sl[p.size]||p.size})`;
 /* "📏 Thor (G) es más grande de lo que admite Jaula 2 · lo decidió Lucy · 3 dic 10:15" (only while an approved size problem is there) */
 function sizeLine(b){
   const x=sizeInfo(b);if(!x)return '';
-  const {src,over}=x;
-  return `📏 ${T.sz_line(andJoin(over.map(petSz)),over.length>1,cname(b.cage))}${src.szBy||src.szAt?` · ${T.mix_dec(who(src.szBy),src.szAt?fmtAt(src.szAt):'')}`:''}`;
+  const {src,big,share,all}=x,c=cname(b.cage),parts=[];   /* "📏 Rocky (M) y Toby (G) comparten Madera 4 · …" when sharing is what was approved */
+  if(big.length)parts.push(T.sz_line(andJoin(big.map(petSz)),big.length>1,c));if(share.length)parts.push(T.sz_share_line(andJoin(all.map(petSz)),c));
+  return `📏 ${parts.join(' · ')}${src.szBy||src.szAt?` · ${T.mix_dec(who(src.szBy),src.szAt?fmtAt(src.szAt):'')}`:''}`;
 }
 /* the confirmation when the size has to be approved (and maybe a family too), all in one:
    "¿Seguro que quieres poner a Kiko (P) en Jaula 2 con Thor (G), que es más grande de lo que admite la jaula?"
    "¿Seguro que quieres poner a Thor (G) en Jaula 2 con Luna (M)? Thor y Luna son más grandes de lo que admite la jaula. Luna es de otra familia (Smith)."
    movers = pet-like {name,size} being placed · x = the placeCheck result */
 function placeQuestion(movers,c,fam,s,e,exclude,x){
-  const {oth,over}=overIn(c,movers,s,e,exclude);
+  const {oth,big}=overIn(c,movers,s,e,exclude);
   const listA=a=>a.length<2?a.join(''):a.slice(0,-1).join(T.sep_a)+T.and_a+a[a.length-1];
   const othPets=oth.flatMap(bPets);
   const out=[];
   /* only the dogs already there are too big → said in the question itself */
-  const onlyOth=x.size&&over.length&&othPets.length&&over.every(p=>othPets.includes(p))&&othPets.every(p=>over.includes(p));
+  const onlyOth=x.size&&big.length&&othPets.length&&big.every(p=>othPets.includes(p))&&othPets.every(p=>big.includes(p));
   if(onlyOth)out.push(T.place_q_big(listA(movers.map(petSz)),cname(c),andJoin(othPets.map(petSz)),othPets.length>1));
   else{
     out.push(othPets.length?T.place_q_with(listA(movers.map(petSz)),cname(c),andJoin(othPets.map(petSz))):T.place_q(listA(movers.map(petSz)),cname(c)));
-    if(x.size&&over.length)out.push(T.sz_big(andJoin(over.map(p=>esc(p.name))),over.length>1));
+    if(x.size&&big.length)out.push(T.sz_big(andJoin(big.map(p=>esc(p.name))),big.length>1));   /* sharing with a medium/large dog: the question says it */
   }
   if(x.fam){
     const by=new Map();oth.filter(o=>o.fam!==fam).forEach(o=>{if(!by.has(o.fam))by.set(o.fam,[]);bPets(o).forEach(p=>by.get(o.fam).push(p.name))});
@@ -1009,7 +1014,7 @@ function score(c,sizes){
   let p=0;
   if(c.zone==='small')p=big?1:0;
   if(c.zone==='wood')p=big?0:1;
-  if(n===1&&c.max>1)p+=.5;
+  if(n===1&&c.max>1&&!c.solo)p+=.5;
   return c.tier*10+p;
 }
 const partTier=parts=>parts.some(p=>p.idx.length>CAGE[p.cage].normal)?5:Math.max(...parts.map(p=>CAGE[p.cage].tier));
