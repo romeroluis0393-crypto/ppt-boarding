@@ -335,6 +335,23 @@ h2[id]{scroll-margin-top:84px}
 .lab{padding:4px 6px}
 .lab b{overflow-wrap:anywhere}
 .lab small{line-height:1.15}
+/* kennel name = button that opens the kennel sheet; one short line at most, never spills into the next row */
+.klab{font:inherit;color:inherit;text-align:left;border:0;border-right:1px solid var(--line);border-radius:0;cursor:pointer;align-items:flex-start;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.klab b,.klab small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.klab:focus-visible{outline:2px solid var(--bar);outline-offset:-2px}
+@media (hover:hover){.klab:hover b{text-decoration:underline}}
+/* "what fits in each kennel" under the legend */
+.fitleg{margin:-2px 0 10px;font-size:13px}
+.fitleg summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0;min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+.fitleg summary::-webkit-details-marker{display:none}
+.fitleg summary::after{content:'›';display:inline-block;transition:transform 150ms ease;color:var(--muted)}
+.fitleg[open] summary::after{transform:rotate(90deg)}
+.fitleg dl{margin:4px 0 6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.fitleg dl>div{display:contents}
+.fitleg dt{font-weight:700;white-space:nowrap}
+.fitleg dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.fitleg .off dt,.fitleg .off dd{opacity:.6}
+.fitleg .hint{margin:0}
 
 /* ---- treatment counter, delete client ---- */
 .medline{display:block;margin-top:4px}
@@ -459,6 +476,9 @@ en:{
   monl:['January','February','March','April','May','June','July','August','September','October','November','December'],
   cal_tap:'Tap a stay to open it. To change its kennel, open it and use “Move”, or hold and drag it.',
   prev:'Earlier', next:'Later', today:'Today',
+  leg_fit:'What fits in each kennel', fit_h_rec2:'1 of any size, or 2 up to large', fit_h_large:'1 of any size', fit_h_upto2:'1 of any size, or 2 up to large',
+  fit_rec1:"Lucy's dogs, 1 each (up to large) · max 2 free by pairing them", fit_cat:' · 1 more if needed', fit_hand:'Anything else only by hand, with a confirmation (never in Rec 1).',
+  pl:{small:'Kennels',wood:'Wood',large:'Large',cats:'Cats'}, k_fits:'Takes', k_sizes:'Sizes', k_lucy:"Lucy's dog", k_nights:(a,b)=>`From ${a} to ${b}`, k_free:'Free on these nights', k_tap:'Tap a kennel name to see what it takes.',
   lg_stay:'Stay', lg_emg:'Emergency space', lg_over:'One cat more than usual', lg_size:'size', lg_cats:'number of cats', lg_groom:'grooming', lg_vet:'vet visit', free:'Free',
   today_sub:{dog:'Dog kennels today.',cat:'Cat kennels today.'},
   tonight_n:{dog:'Dogs tonight',cat:'Cats tonight'}, incl_lucy:n=>`incl. ${n} of Lucy's`, free_tonight:'Free kennels tonight',
@@ -555,6 +575,9 @@ es:{
   monl:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
   cal_tap:'Toca una estancia para abrirla. Para cambiarla de jaula, ábrela y usa «Mover», o mantenla pulsada y arrástrala.',
   prev:'Antes', next:'Después', today:'Hoy',
+  leg_fit:'Qué cabe en cada jaula', fit_h_rec2:'1 de cualquier tamaño, o 2 hasta grande', fit_h_large:'1 de cualquier tamaño', fit_h_upto2:'1 de cualquier tamaño, o 2 hasta grande',
+  fit_rec1:'perros de Lucy, 1 por jaula (hasta grande) · máx. 2 libres juntándolos', fit_cat:' · 1 más si hace falta', fit_hand:'Lo demás, solo a mano y con confirmación (nunca en Rec 1).',
+  pl:{small:'Jaulas',wood:'Madera',large:'Grandes',cats:'Gatos'}, k_fits:'Admite', k_sizes:'Tamaños', k_lucy:'Perro de Lucy', k_nights:(a,b)=>`Del ${a} al ${b}`, k_free:'Libre esas noches', k_tap:'Toca el nombre de una jaula para ver qué admite.',
   lg_stay:'Estancia', lg_emg:'Espacio de emergencia', lg_over:'Un gato más de lo habitual', lg_size:'tamaño', lg_cats:'número de gatos', lg_groom:'peluquería', lg_vet:'veterinario', free:'Libres',
   today_sub:{dog:'Jaulas de perros hoy.',cat:'Jaulas de gatos hoy.'},
   tonight_n:{dog:'Perros esta noche',cat:'Gatos esta noche'}, incl_lucy:n=>`incluye ${n} de Lucy`, free_tonight:'Jaulas libres esta noche',
@@ -699,7 +722,17 @@ const cagesOf=k=>CAGES.filter(c=>c.sp===k&&!c.off);
 const cname=c=>{c=typeof c==='string'?CAGE[c]:c;switch(c.zone){case'small':return `${T.cage} ${c.n}`;case'wood':return `${T.wood} ${c.n}`;case'rec2':return T.rec2;case'rec1':return `${T.rec1} · ${c.n}`;case'cats':return `${T.catk} ${c.n}`;default:return `${T.large} ${c.n}`}};
 /* short name for the narrow calendar column: the row group already says these are cat kennels */
 const clabel=c=>c.zone==='cats'?`${T.sp1.cat} ${c.n}`:cname(c);
-const chint=c=>c.off?T.h_off:c.res?`${c.res} (Lucy)`:c.sp==='cat'?T.h_cat(c.normal):T[c.hint];
+/* the only line under a kennel name in the calendar: Lucy's dog in Rec 1 (the rest is in the legend and in the kennel sheet) */
+const chint=c=>c.res?`${c.res} (Lucy)`:'';
+/* what a kennel takes without asking, in words */
+const fitText=c=>c.off?T.h_off:c.res?T.fit_rec1:c.sp==='cat'?T.h_cat(c.normal)+T.fit_cat:(T['fit_'+c.hint]||T[c.hint]);
+/* consecutive kennels of one zone that take the same → one line of the legend: "Jaulas 1–3", "Madera 1–6", "Rec 1" */
+function fitGroups(k){
+  const out=[];
+  CAGES.filter(c=>c.sp===k).forEach(c=>{const t=fitText(c),g=out[out.length-1];if(g&&g.zone===c.zone&&g.t===t)g.cs.push(c);else out.push({zone:c.zone,t,cs:[c]})});
+  return out.map(g=>{const a=g.cs[0],b=g.cs[g.cs.length-1];
+    return {name:g.cs.length===1?clabel(a):g.zone==='rec1'?T.rec1:`${T.pl[g.zone]||clabel(a)} ${a.n}–${b.n}`,t:g.t,off:a.off}});
+}
 const TIER={1:['t1',''],2:['t2',''],3:['t3','warn'],4:['t4','warn'],5:['t5','warn']};
 
 /* ============================================================
@@ -1349,6 +1382,9 @@ function viewCal(){
   <div class="legend"><span><i class="sw"></i>${T.lg_stay}</span><span><span class="ax">⚠</span> ${T.lg_alert}</span>${sp==='dog'
     ?`<span><i class="sw e"></i>${T.lg_emg}</span><span>${badges(ALL)} ${T.lg_size}</span><span>✂ ${T.lg_groom}</span><span><span class="vx">✚</span> ${T.lg_vet}</span><span>👥 ${T.lg_mix}</span><span>📏 ${T.lg_szok}</span>`
     :`<span><i class="sw e"></i>${T.lg_over}</span><span>${badges(['C','C'])} ${T.lg_cats}</span><span><span class="vx">✚</span> ${T.lg_vet}</span>`}</div>
+  <details class="fitleg" id="fitleg"${fitOpen?' open':''}><summary>📐 ${T.leg_fit}</summary>
+   <dl>${fitGroups(sp).map(g=>`<div${g.off?' class="off"':''}><dt>${g.name}</dt><dd>${g.t}</dd></div>`).join('')}</dl>
+   <p class="hint">${sp==='dog'?T.fit_hand+' ':''}${T.k_tap}</p></details>
   <div class="cal-scroll" id="calScroll"><div class="cal">`;
   let days='',free='';
   for(let i=0;i<DAYS;i++){
@@ -1360,14 +1396,29 @@ function viewCal(){
   h+=`<div class="row hrow"><div class="lab"><small>${T.cage}</small></div><div class="track" style="width:${W}">${days}</div></div>`;
   h+=`<div class="row frow"><div class="lab"><small>${T.free}</small></div><div class="track" style="width:${W}">${free}</div></div>`;
   ZONES[sp].forEach(z=>{
-    const note=z==='rec1'?T.z_rec1_note:z==='large'?T.z_large_note:z==='cats'?T.z_cats_note:'';
+    const note=z==='large'?T.z_large_note:'';   /* long notes (Rec 1, cats) live in the "what fits" list and the kennel sheet */
     h+=`<div class="row zrow"><div class="lab">${T['z_'+z]}${note?` <em>· ${note}</em>`:''}</div></div>`;
     CAGES.filter(c=>c.zone===z).forEach(c=>{
       const bars=c.off?'':cageBars(c),tall=!c.off&&c._lanes>2?` style="height:${8+c._lanes*23}px"`:'';   /* 3 or more stays at once (J4): the row grows */
-      h+=`<div class="row crow${c.res?' res':''}${c.off?' off':''}" data-cage="${c.id}"${tall}><div class="lab"><b>${clabel(c)}</b><small>${chint(c)}</small></div><div class="track" style="width:${W}">${c.off?'':tcol+bars}</div></div>`;
+      h+=`<div class="row crow${c.res?' res':''}${c.off?' off':''}" data-cage="${c.id}"${tall}><button class="lab klab" type="button" data-act="kennel" data-k="${c.id}" aria-label="${cname(c)}${c.res?` · ${c.res} (Lucy)`:''}"><b>${clabel(c)}</b>${chint(c)?`<small>${chint(c)}</small>`:''}</button><div class="track" style="width:${W}">${c.off?'':tcol+bars}</div></div>`;
     });
   });
   return h+`</div></div>`;
+}
+/* the folded "what fits" list remembers if it was open */
+let fitOpen=false;
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='fitleg')fitOpen=e.target.open},true);
+/* tapping a kennel name: what it takes, and who is in it on the nights shown in the calendar */
+function openKennel(id){
+  const c=CAGE[id];if(!c)return;
+  const rEnd=add(calStart,DAYS);
+  const bs=bookings.filter(b=>b.cage===c.id&&b.start<rEnd&&b.end>calStart).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
+  const sizes=c.sp==='cat'?'':`<dt>${T.k_sizes}</dt><dd><span class="badges">${badges(c.sizes)}</span> ${c.sizes.map(z=>T.sizes[z].toLowerCase()).join(', ')}</dd>`;
+  sheet(cname(c),head(cname(c),c.res?`${T.k_lucy}: ${c.res}`:'')+`
+   <dl class="kv"><dt>${T.k_fits}</dt><dd>${fitText(c)}</dd>${sizes}</dl>
+   ${c.sp==='dog'&&!c.off&&!c.res?`<p class="hint" style="margin-top:-4px">${T.fit_hand}</p>`:''}
+   ${c.off?'':`<h2 class="sech">${T.k_nights(fmt(calStart),fmt(add(rEnd,-1)))}</h2>
+   <div class="list">${bs.map(b=>item(b,'')).join('')||`<div class="empty">${T.k_free}</div>`}</div>`}`,'k:'+c.id);
 }
 let justMoved=null;      /* the stay that was just moved: it fades in at its new kennel so the eye finds it */
 function cageBars(c){
@@ -1604,7 +1655,7 @@ function closeSheet(){
   sheetTimer=setTimeout(()=>{root.innerHTML='';root.classList.remove('closing');sheetTimer=null},200);
 }
 const head=(title,sub,back)=>`<div class="shead"><div>${back?`<button class="btn sm" data-act="back" data-to="${back}" style="margin-bottom:6px">${T.back}</button><br>`:''}<h2>${title}</h2>${sub?`<span class="hint">${sub}</span>`:''}</div><button class="btn sm" data-act="close">${T.close}</button></div>`;
-function goBack(to){const i=to.indexOf(':'),k=to.slice(0,i),id=to.slice(i+1);if(k==='b')openStay(id);else if(k==='c')openClient(id);else closeSheet()}
+function goBack(to){const i=to.indexOf(':'),k=to.slice(0,i),id=to.slice(i+1);if(k==='b')openStay(id);else if(k==='c')openClient(id);else if(k==='k')openKennel(id);else closeSheet()}
 
 const OBS_TAGS=['diarrhoea','vomit','eye','paw','noteat','other'];
 const obsOf=id=>observations.filter(o=>o.dog===id).sort((a,b)=>a.at<b.at?1:-1);
@@ -1906,6 +1957,7 @@ document.addEventListener('click',e=>{
     case 'sp':setSp(D.sp);break;
     case 'big':document.body.classList.toggle('big');LS.set('ppt.big',document.body.classList.contains('big')?'1':'0');chrome();break;
     case 'goto':{const el=document.getElementById(D.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});break}
+    case 'kennel':openKennel(D.k);break;
     case 'prev':calStart=add(calStart,-7);render();break;
     case 'next':calStart=add(calStart,7);render();break;
     case 'today':calStart=add(TODAY,-3);render();break;
