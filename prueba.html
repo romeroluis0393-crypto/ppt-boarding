@@ -452,7 +452,7 @@ en:{
   cage:'Kennel', wood:'Wood', rec2:'Rec 2', rec1:'Rec 1', large:'Large', catk:'Cat kennel',
   z_small:'Small kennels', z_wood:'Wood kennels', z_rec2:'Rec 2', z_rec1:'Rec 1', z_large:'Large kennels', z_cats:'Cat kennels',
   z_rec1_note:"Lucy's dogs · max 2 free spaces by pairing them", z_large_note:'last resort', z_cats_note:'each one can take one extra cat if needed',
-  h_small:'small', h_small2:'up to 2 small', h_upto2:'up to 2', h_wood:'up to large', h_rec2:'1 XL or 2', h_large:'any size', h_cat:n=>n===1?'1 cat':`${n===3?'2 or 3':'up to '+n} cats`, h_off:'not in use',
+  h_small:'small', h_small2:'up to 2 small', h_upto2:'up to 2', h_j4:'4 small · 2 medium · 1 medium + 2 small', h_wood:'up to large', h_rec2:'1 XL or 2', h_large:'any size', h_cat:n=>n===1?'1 cat':`${n===3?'2 or 3':'up to '+n} cats`, h_off:'not in use',
   sizes:{P:'Small',M:'Medium',G:'Large',XG:'Extra large'}, sl:{P:'S',M:'M',G:'L',XG:'XL'},
   wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wdl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -496,9 +496,11 @@ en:{
   cancel_stay:'Cancel stay', cancel_q:'Cancel this stay?', yes_cancel:'Yes, cancel', cancelled:'Stay cancelled', close:'Close',
   move_to:'Move to another kennel', move:'Move', moved:c=>`Moved to ${c}`, no_other:'No other kennel fits these dates.',
   m_family:'Another family is in that kennel those nights',
-  m_solo:'A dog placed outside its size has to be alone in its kennel', sz_only:'Everything else fits. It will be alone in the kennel.', sz_btn:'Put here anyway: it fits',
-  sz_q:(a,c)=>`Are you sure you want to put ${a} in ${c}?`, sz_yes:'Yes, put it here', both_btn:'Put here anyway', both_yes:'Yes, save it like this',
-  sz_tag:'outside its size', sz_dt:'Outside its size', sz_line:(p,c)=>`${p} outside its size in ${c}`, sz_saved:c=>`Put in ${c} (outside its size)`, lg_szok:'outside its size',
+  sz_warn:'Some dogs are bigger than that kennel allows', sz_only:'The number of animals is fine. Only do it if they fit well.', sz_btn:'Put here anyway: it fits',
+  place_q:(a,c)=>`Are you sure you want to put ${a} in ${c}?`, place_q_with:(a,c,o)=>`Are you sure you want to put ${a} in ${c} with ${o}?`,
+  place_q_big:(a,c,o,pl)=>`Are you sure you want to put ${a} in ${c} with ${o}, which ${pl?'are':'is'} bigger than the kennel allows?`,and_a:' and ', sep_a:', ',sz_big:(n,pl)=>`${n} ${pl?'are':'is'} bigger than the kennel allows.`, oth_fam:(n,pl,f)=>`${n} ${pl?'are':'is'} from another family (${f}).`,
+  sz_yes:'Yes, put it here', both_btn:'Put here anyway', both_yes:'Yes, save it like this',
+  sz_tag:'bigger than the kennel', sz_dt:'Bigger than the kennel', sz_line:(p,pl,c)=>`${p} ${pl?'are':'is'} bigger than ${c} allows`, sz_saved:c=>`Put in ${c} (bigger than the kennel)`, lg_szok:'bigger than the kennel',
   mix_only:'Everything else fits. Only put them together if they get on.', mix_btn:'Put together anyway: they get on',
   mix_q:(a,b,c)=>`Are you sure you want to put ${a} with ${b} in ${c}?`, mix_fam:(p,f)=>`${p} (${f})`, mix_yes:'Yes, put them together', and:' and ',
   mix_tag:'other family', mix_dt:'Shared kennel', mix_with:(p,f)=>`with ${p} (${f})`, mix_dec:(w,at)=>`decided by ${w}${at?` · ${at}`:''}`,
@@ -546,7 +548,7 @@ es:{
   cage:'Jaula', wood:'Madera', rec2:'Rec 2', rec1:'Rec 1', large:'Grande', catk:'Jaula gato',
   z_small:'Pequeños', z_wood:'Madera', z_rec2:'Rec 2', z_rec1:'Rec 1', z_large:'Grandes', z_cats:'Jaulas de gatos',
   z_rec1_note:'perros de Lucy · máx. 2 huecos juntándolos', z_large_note:'último recurso', z_cats_note:'en cada una cabe un gato de más si hace falta',
-  h_small:'pequeño', h_small2:'hasta 2 pequeños', h_upto2:'hasta 2', h_wood:'hasta grande', h_rec2:'1 XG o 2', h_large:'cualquier tamaño', h_cat:n=>n===1?'1 gato':`${n===3?'2 o 3':'hasta '+n} gatos`, h_off:'no se usa',
+  h_small:'pequeño', h_small2:'hasta 2 pequeños', h_upto2:'hasta 2', h_j4:'4 pequeños · 2 medianos · 1 mediano + 2 pequeños', h_wood:'hasta grande', h_rec2:'1 XG o 2', h_large:'cualquier tamaño', h_cat:n=>n===1?'1 gato':`${n===3?'2 o 3':'hasta '+n} gatos`, h_off:'no se usa',
   sizes:{P:'Pequeño',M:'Mediano',G:'Grande',XG:'Muy grande'}, sl:{P:'P',M:'M',G:'G',XG:'XG'},
   wd:['dom','lun','mar','mié','jue','vie','sáb'], wdl:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
   mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
@@ -590,9 +592,11 @@ es:{
   cancel_stay:'Cancelar estancia', cancel_q:'¿Cancelar esta estancia?', yes_cancel:'Sí, cancelar', cancelled:'Estancia cancelada', close:'Cerrar',
   move_to:'Mover a otra jaula', move:'Mover', moved:c=>`Movida a ${c}`, no_other:'Ninguna otra jaula cabe en estas fechas.',
   m_family:'En esa jaula hay otra familia esas noches',
-  m_solo:'Un perro puesto fuera de su tamaño tiene que ir solo en la jaula', sz_only:'Todo lo demás está bien. Irá solo en la jaula.', sz_btn:'Poner igualmente: cabe bien',
-  sz_q:(a,c)=>`¿Seguro que quieres poner a ${a} en ${c}?`, sz_yes:'Sí, ponerlo aquí', both_btn:'Poner igualmente', both_yes:'Sí, guardar así',
-  sz_tag:'fuera de su tamaño', sz_dt:'Fuera de su tamaño', sz_line:(p,c)=>`${p} fuera de su tamaño en ${c}`, sz_saved:c=>`Puesto en ${c} (fuera de su tamaño)`, lg_szok:'fuera de su tamaño',
+  sz_warn:'Hay perros más grandes de lo que admite esa jaula', sz_only:'El número de animales está bien. Hazlo solo si caben bien.', sz_btn:'Poner igualmente: cabe bien',
+  place_q:(a,c)=>`¿Seguro que quieres poner a ${a} en ${c}?`, place_q_with:(a,c,o)=>`¿Seguro que quieres poner a ${a} en ${c} con ${o}?`,
+  place_q_big:(a,c,o,pl)=>`¿Seguro que quieres poner a ${a} en ${c} con ${o}, que ${pl?'son más grandes':'es más grande'} de lo que admite la jaula?`,and_a:' y a ', sep_a:', a ',sz_big:(n,pl)=>`${n} ${pl?'son más grandes':'es más grande'} de lo que admite la jaula.`, oth_fam:(n,pl,f)=>`${n} ${pl?'son':'es'} de otra familia (${f}).`,
+  sz_yes:'Sí, ponerlo aquí', both_btn:'Poner igualmente', both_yes:'Sí, guardar así',
+  sz_tag:'más grande que la jaula', sz_dt:'Más grande que la jaula', sz_line:(p,pl,c)=>`${p} ${pl?'son más grandes':'es más grande'} de lo que admite ${c}`, sz_saved:c=>`Puesto en ${c} (más grande que la jaula)`, lg_szok:'más grande que la jaula',
   mix_only:'Todo lo demás está bien. Júntalos solo si se llevan bien.', mix_btn:'Juntar igualmente: se llevan bien',
   mix_q:(a,b,c)=>`¿Seguro que quieres juntar a ${a} con ${b} en ${c}?`, mix_fam:(p,f)=>`${p} (familia ${f})`, mix_yes:'Sí, juntarlos', and:' y ',
   mix_tag:'otra familia', mix_dt:'Jaula compartida', mix_with:(p,f)=>`con ${p} (familia ${f})`, mix_dec:(w,at)=>`lo decidió ${w}${at?` · ${at}`:''}`,
@@ -676,7 +680,9 @@ const CAGES=[];
 const K=o=>{const c=Object.assign({sp:'dog',pair:[],max:1,tier:1},o);if(c.normal===undefined)c.normal=c.max;CAGES.push(c)};
 /* J1–J3: up to 2 small dogs; suggestions keep one dog per kennel and only double up (same family) when nothing else is free */
 [1,2,3].forEach(n=>K({id:'J'+n,zone:'small',n,sizes:['P'],pair:['P'],max:2,solo:true,hint:'h_small2'}));
-K({id:'J4',zone:'small',n:4,sizes:['P','M'],pair:['P','M'],max:2,hint:'h_upto2'});
+/* J4 counts by space: 4 spaces · small = 1, medium = 2 (4 small, 2 medium, or 1 medium + 2 small).
+   A bigger dog put there by hand (size exception) takes all 4 spaces, so it goes alone. */
+K({id:'J4',zone:'small',n:4,sizes:['P','M'],pair:['P','M'],max:4,space:4,hint:'h_j4'});
 for(let i=1;i<=6;i++)K({id:'M'+i,zone:'wood',n:i,sizes:['P','M','G'],hint:'h_wood'});
 K({id:'R2',zone:'rec2',n:0,sizes:ALL,pair:['P','M','G'],max:2,tier:2,hint:'h_rec2'});
 for(let i=1;i<=4;i++)K({id:'R1-'+i,zone:'rec1',n:i,sizes:['P','M','G'],tier:3,res:LUCY[i-1]});
@@ -852,31 +858,45 @@ const petAlerts=p=>((p&&Array.isArray(p.alerts))?p.alerts:[]).filter(k=>typeof k
 const isLone=p=>!!(p&&p.species!=='cat'&&Array.isArray(p.alerts)&&p.alerts.includes('nomix'));
 const hasAlert=p=>!!(p&&(petAlerts(p).length||p.alertsNote));
 const bLone=b=>b.pets?bPets(b).some(isLone):!!b.lone;      /* real booking → its pets · planned one → its flag */
-/* size exception: a dog in a kennel that is not for its size, approved by a person. It always goes alone. */
-const sizeOver=b=>!bSizes(b).every(z=>CAGE[b.cage].sizes.includes(z));
-const bOver=b=>!!b.sizeOk&&sizeOver(b);
+/* size exception: a person approved dogs that are bigger than the kennel allows (alone: its sizes · shared: its "pair" sizes).
+   They can share, as long as the kennel's maximum number of animals is respected. Never in Rec 1, never for cats. */
+/* the dogs in kennel c during [s,e) — movers (pet-like {name,size}) plus the stays already there — and which are too big */
+function overIn(c,movers,s,e,exclude){
+  const oth=bookings.filter(o=>o.id!==exclude&&o.cage===c.id&&o.start<e&&o.end>s);
+  const all=movers.concat(oth.flatMap(bPets)),shared=all.length>1;
+  return {oth,over:c.sp!=='dog'?[]:all.filter(p=>!c.sizes.includes(p.size)||(shared&&!c.pair.includes(p.size)))};
+}
+const sizeOver=b=>overIn(CAGE[b.cage],bPets(b),b.start,b.end,b.id).over.length>0;
+/* the approval that covers stay b's kennel (its own, or one of the stays it shares with) and the dogs it covers */
+function sizeInfo(b){
+  const {oth,over}=overIn(CAGE[b.cage],bPets(b),b.start,b.end,b.id);
+  const src=b.sizeOk?b:oth.find(o=>o.sizeOk);
+  return src&&over.length?{src,over}:null;
+}
+/* kennels that count by space (J4): small = 1, medium = 2; a size it does not take (only by hand) fills it */
+const SPACE={P:1,M:2};
+const room=(c,zs)=>!c.space||zs.reduce((a,z)=>a+(c.sizes.includes(z)&&SPACE[z]?SPACE[z]:c.space),0)<=c.space;
 /* returns null if these animals fit in kennel c for [s,e), otherwise a reason key.
    lone = one of these animals must not share the kennel with other families ("No mezclar"; its own family is fine).
    mode, for other families in the kennel:
      'strict' → never (automatic suggestions)
      'force'  → ignore the family rule (only used to see if it is the ONLY problem)
      [ids]    → allowed only with families approved by a person: listed here, or the other stay approved this family.
-   szok = a person approved (or is being asked to approve) a kennel not made for this size: dogs only, never Rec 1,
-          and then the dog goes alone in the kennel. Automatic suggestions never use it.
+   szok = a person approved (or is being asked to approve) dogs bigger than the kennel allows: dogs only, never Rec 1.
+          The maximum number of animals (and J4's spaces) still applies. Automatic suggestions never use it.
+   A dog joining a kennel where a too-big dog already is also needs the size approval, even if it is its own size.
    Cats always keep to their own family. "No mezclar" (lone) is checked in every mode. */
 function why(c,sizes,fam,s,e,pending=[],exclude=null,lone=false,mode=[],szok=false){
   if(c.off)return 'm_off';
   const n=sizes.length;
-  const over=!sizes.every(z=>c.sizes.includes(z));
-  if(over&&!(szok&&c.sp==='dog'&&!c.res))return 'm_size';
-  if(over&&n>1)return 'm_solo';
-  if(n>c.max)return 'm_full';
-  if(n>1&&!sizes.every(z=>c.pair.includes(z)))return 'm_pair';
+  const relax=szok&&c.sp==='dog'&&!c.res;
+  if(!relax&&!sizes.every(z=>c.sizes.includes(z)))return 'm_size';
+  if(n>c.max||!room(c,sizes))return 'm_full';
+  if(n>1&&!relax&&!sizes.every(z=>c.pair.includes(z)))return 'm_pair';
   const all=bookings.filter(b=>b.id!==exclude).concat(pending);
   for(let d=s;d<e;d=add(d,1)){
     const here=all.filter(b=>b.cage===c.id&&covers(b,d));
     if(here.length){
-      if(over||here.some(bOver))return 'm_solo';
       const of=here.filter(b=>b.fam!==fam);
       if(of.length&&(lone||of.some(bLone)))return 'm_alone';
       if(of.length&&(c.sp==='cat'||mode!=='force')){
@@ -884,8 +904,8 @@ function why(c,sizes,fam,s,e,pending=[],exclude=null,lone=false,mode=[],szok=fal
         if(c.sp==='cat'||mode==='strict'||of.some(o=>!(ok.includes(o.fam)||(o.mix||[]).includes(fam))))return 'm_family';
       }
       const zs=here.flatMap(b=>bSizes(b)).concat(sizes);
-      if(zs.length>c.max)return 'm_full';
-      if(!zs.every(z=>c.pair.includes(z)))return 'm_pair';
+      if(zs.length>c.max||!room(c,zs))return 'm_full';
+      if(!relax&&!zs.every(z=>c.pair.includes(z)))return 'm_pair';
     }else if(c.res){
       const used=new Set(all.filter(b=>CAGE[b.cage].res&&covers(b,d)).map(b=>b.cage));
       if(used.size>=2)return 'm_rec1';
@@ -900,21 +920,20 @@ function canMove(b,cageId){
 }
 /* stays of OTHER families in kennel cid that overlap [s,e) */
 const overlapOthers=(cid,fam,s,e,exclude)=>bookings.filter(o=>o.id!==exclude&&o.cage===cid&&o.fam!==fam&&o.start<e&&o.end>s);
-/* a choice made by hand: {r:null} fits · {r} no
-   {r,offer:true,fams} only problem = another (not approved) family, dogs only
-   {r,offer:true,size:true,fams:[]} only problem = the size, dogs only, not Rec 1 (the dog will go alone)
+/* a choice made by hand: {r:null} fits · {r} no (red, no button)
+   {r,offer:true,size,fam,fams} the only problems are things a person can approve (dogs only):
+     size = dogs bigger than the kennel allows (never in Rec 1) · fam = another (not approved) family, listed in fams
+   The maximum number of animals, "No mezclar", Rec 1 and kennels not in use are never approvable.
    szok = this stay already has a size approval for kennel c (same kennel, e.g. new dates) */
 function placeCheck(c,sizes,fam,s,e,exclude,lone,ok,szok=false){
   const r=why(c,sizes,fam,s,e,[],exclude,lone,ok||[],szok);
-  if(r==='m_size'){
-    if(c.sp==='cat'||c.res)return {r};
-    const r2=why(c,sizes,fam,s,e,[],exclude,lone,ok||[],true);
-    return r2?{r:r2}:{r,offer:true,size:true,fams:[]};
-  }
-  if(r!=='m_family'||c.sp==='cat')return {r};
-  const r2=why(c,sizes,fam,s,e,[],exclude,lone,'force',szok);
+  if(!r||c.sp==='cat'||!['m_size','m_pair','m_family'].includes(r))return {r};
+  const canSz=szok||!c.res;
+  const r2=why(c,sizes,fam,s,e,[],exclude,lone,'force',canSz);
   if(r2)return {r:r2};
-  return {r,offer:true,fams:[...new Set(overlapOthers(c.id,fam,s,e,exclude).map(o=>o.fam))]};
+  const size=!szok&&why(c,sizes,fam,s,e,[],exclude,lone,'force',false)!==null;
+  const famN=why(c,sizes,fam,s,e,[],exclude,lone,ok||[],canSz)!==null;
+  return {r,offer:true,size,fam:famN,fams:famN?[...new Set(overlapOthers(c.id,fam,s,e,exclude).map(o=>o.fam))]:[]};
 }
 /* approvals a stay keeps after a change: only families it still shares with */
 const keepMix=(b,cid,s,e,fresh)=>{const ok=new Set((b.mix||[]).concat(fresh||[]));return [...new Set(overlapOthers(cid,b.fam,s,e,b.id).map(o=>o.fam))].filter(f=>ok.has(f))};
@@ -933,22 +952,48 @@ function sharedInfo(b){
   });
 }
 const sharedLine=b=>sharedInfo(b).map(x=>`👥 ${T.mix_with(esc(names(x.o)),esc(x.f.name))}${x.by||x.at?` · ${T.mix_dec(who(x.by),x.at?fmtAt(x.at):'')}`:''}`).join('<br>');
-/* "Thor (XL)" */
+/* "Thor (G)" */
 const petSz=p=>`${esc(p.name)} (${T.sl[p.size]||p.size})`;
-const bPetsSz=b=>andJoin(bPets(b).map(petSz));
-/* "📏 Thor (XL) outside its size in Kennel 2 · decided by Lucy · 3 Dec 10:15" (only while the exception is in use) */
-const sizeLine=b=>bOver(b)?`📏 ${T.sz_line(bPetsSz(b),cname(b.cage))}${b.szBy||b.szAt?` · ${T.mix_dec(who(b.szBy),b.szAt?fmtAt(b.szAt):'')}`:''}`:'';
-const sizeQuestion=(subj,cid)=>T.sz_q(subj,cname(cid));
-/* yellow warning + the in-app confirmation (only saved after "Yes").
-   items = [{pre: kennel name or '', size: true|false}] — one box and one confirmation for all of them */
-let mixPending=null;
-function warnBox(items){
-  const hasSz=items.some(x=>x.size),hasMix=items.some(x=>!x.size);
-  const btn=hasSz&&hasMix?T.both_btn:hasSz?T.sz_btn:T.mix_btn;
-  return `<div class="mixwarn" role="alert">${items.map(x=>`<b>⚠ ${x.pre?x.pre+': ':''}${x.size?T.m_size:T.m_family}.</b>`).join('')}${hasSz?`<span>${T.sz_only}</span>`:''}${hasMix?`<span>${T.mix_only}</span>`:''}<button class="btn" type="button" data-act="mixgo">${btn}</button></div>`;
+/* "📏 Thor (G) es más grande de lo que admite Jaula 2 · lo decidió Lucy · 3 dic 10:15" (only while an approved size problem is there) */
+function sizeLine(b){
+  const x=sizeInfo(b);if(!x)return '';
+  const {src,over}=x;
+  return `📏 ${T.sz_line(andJoin(over.map(petSz)),over.length>1,cname(b.cage))}${src.szBy||src.szAt?` · ${T.mix_dec(who(src.szBy),src.szAt?fmtAt(src.szAt):'')}`:''}`;
 }
-const mixBox=pre=>warnBox([{pre,size:false}]);
-const yesLabel=items=>{const hasSz=items.some(x=>x.size),hasMix=items.some(x=>!x.size);return hasSz&&hasMix?T.both_yes:hasSz?T.sz_yes:T.mix_yes};
+/* the confirmation when the size has to be approved (and maybe a family too), all in one:
+   "¿Seguro que quieres poner a Kiko (P) en Jaula 2 con Thor (G), que es más grande de lo que admite la jaula?"
+   "¿Seguro que quieres poner a Thor (G) en Jaula 2 con Luna (M)? Thor y Luna son más grandes de lo que admite la jaula. Luna es de otra familia (Smith)."
+   movers = pet-like {name,size} being placed · x = the placeCheck result */
+function placeQuestion(movers,c,fam,s,e,exclude,x){
+  const {oth,over}=overIn(c,movers,s,e,exclude);
+  const listA=a=>a.length<2?a.join(''):a.slice(0,-1).join(T.sep_a)+T.and_a+a[a.length-1];
+  const othPets=oth.flatMap(bPets);
+  const out=[];
+  /* only the dogs already there are too big → said in the question itself */
+  const onlyOth=x.size&&over.length&&othPets.length&&over.every(p=>othPets.includes(p))&&othPets.every(p=>over.includes(p));
+  if(onlyOth)out.push(T.place_q_big(listA(movers.map(petSz)),cname(c),andJoin(othPets.map(petSz)),othPets.length>1));
+  else{
+    out.push(othPets.length?T.place_q_with(listA(movers.map(petSz)),cname(c),andJoin(othPets.map(petSz))):T.place_q(listA(movers.map(petSz)),cname(c)));
+    if(x.size&&over.length)out.push(T.sz_big(andJoin(over.map(p=>esc(p.name))),over.length>1));
+  }
+  if(x.fam){
+    const by=new Map();oth.filter(o=>o.fam!==fam).forEach(o=>{if(!by.has(o.fam))by.set(o.fam,[]);bPets(o).forEach(p=>by.get(o.fam).push(p.name))});
+    by.forEach((ns,f)=>out.push(T.oth_fam(andJoin(ns.map(esc)),ns.length>1,esc((famById(f)||{name:'?'}).name))));
+  }
+  return out.join(' ');
+}
+/* yellow warning + the in-app confirmation (only saved after "Yes").
+   items = [{pre: kennel name or '', size, fam}] — one box and one confirmation for all of them */
+let mixPending=null;
+const kinds=items=>({sz:items.some(x=>x.size),mx:items.some(x=>x.fam)});
+function warnBox(items){
+  const k=kinds(items),btn=k.sz&&k.mx?T.both_btn:k.sz?T.sz_btn:T.mix_btn;
+  return `<div class="mixwarn" role="alert">${items.map(x=>[x.size&&T.sz_warn,x.fam&&T.m_family].filter(Boolean).map(t=>`<b>⚠ ${x.pre?x.pre+': ':''}${t}.</b>`).join('')).join('')}${k.sz?`<span>${T.sz_only}</span>`:''}${k.mx?`<span>${T.mix_only}</span>`:''}<button class="btn" type="button" data-act="mixgo">${btn}</button></div>`;
+}
+const mixBox=pre=>warnBox([{pre,fam:true}]);
+const yesLabel=items=>{const k=kinds(items);return k.sz&&k.mx?T.both_yes:k.sz?T.sz_yes:T.mix_yes};
+/* the question for one placeCheck offer */
+const offerQuestion=(movers,subjNames,subjFam,c,fam,s,e,exclude,x)=>x.size?placeQuestion(movers,c,fam,s,e,exclude,x):mixQuestion(subjNames,subjFam,c.id,fam,s,e,exclude);
 function askMix(){
   if(!mixPending)return;closeCfm();
   const el=document.createElement('div');el.id='cfm';el.className='cfm-back';
@@ -1313,7 +1358,8 @@ function viewCal(){
     const note=z==='rec1'?T.z_rec1_note:z==='large'?T.z_large_note:z==='cats'?T.z_cats_note:'';
     h+=`<div class="row zrow"><div class="lab">${T['z_'+z]}${note?` <em>· ${note}</em>`:''}</div></div>`;
     CAGES.filter(c=>c.zone===z).forEach(c=>{
-      h+=`<div class="row crow${c.res?' res':''}${c.off?' off':''}" data-cage="${c.id}"><div class="lab"><b>${clabel(c)}</b><small>${chint(c)}</small></div><div class="track" style="width:${W}">${c.off?'':tcol+cageBars(c)}</div></div>`;
+      const bars=c.off?'':cageBars(c),tall=!c.off&&c._lanes>2?` style="height:${8+c._lanes*23}px"`:'';   /* 3 or more stays at once (J4): the row grows */
+      h+=`<div class="row crow${c.res?' res':''}${c.off?' off':''}" data-cage="${c.id}"${tall}><div class="lab"><b>${clabel(c)}</b><small>${chint(c)}</small></div><div class="track" style="width:${W}">${c.off?'':tcol+bars}</div></div>`;
     });
   });
   return h+`</div></div>`;
@@ -1323,16 +1369,16 @@ function cageBars(c){
   const rEnd=add(calStart,DAYS);
   const bs=bookings.filter(b=>b.cage===c.id&&b.start<rEnd&&b.end>calStart).sort((a,b)=>a.start<b.start?-1:1);
   const lanes=[];bs.forEach(b=>{let l=lanes.findIndex(e=>e<=b.start);if(l<0){l=lanes.length;lanes.push(b.end)}else lanes[l]=b.end;b._l=l});
-  const half=lanes.length>1;
+  const half=lanes.length>1;c._lanes=lanes.length;
   return bs.map(b=>{
     const x0=diff(calStart,b.start)+.5,x1=diff(calStart,b.end)+.5;
     const L=Math.max(x0,0),R=Math.min(x1,DAYS);
     if(R<=L)return'';
     const cls=['bar'];if(b.id===justMoved)cls.push('arrive');if(x0<0)cls.push('cl');if(x1>DAYS)cls.push('cr');if(isEmg(b))cls.push('emg');if(half)cls.push('half','l'+Math.min(b._l,1));
-    const narrow=(R-L)<1.6,al=bPets(b).some(hasAlert),np=b.pets.length,mx=overlapOthers(b.cage,b.fam,b.start,b.end,b.id).length>0,ov=bOver(b);if(narrow)cls.push('nw');
+    const narrow=(R-L)<1.6,al=bPets(b).some(hasAlert),np=b.pets.length,mx=overlapOthers(b.cage,b.fam,b.start,b.end,b.id).length>0,ov=!!sizeInfo(b);if(narrow)cls.push('nw');
     /* a short bar has room for two circles at most: then ⚠ + how many animals, instead of one badge per size */
     const marks=narrow&&(al||np>1)?`<span class="sz cnt" title="${nP(np,bSp(b))}">${np}</span>`:badges(bSizes(b));
-    return `<button class="${cls.join(' ')}" data-b="${b.id}" style="left:calc(var(--cw) * ${L});width:calc(var(--cw) * ${R-L})" aria-label="${al?`⚠ ${T.alerts}: `:''}${mx?`👥 ${T.lg_mix}: `:''}${ov?`📏 ${T.lg_szok}: `:''}${esc(names(b))}, ${fmt(b.start)} – ${fmt(b.end)}">${al?'<span class="ax">⚠</span>':''}${mx?`<span class="mx" title="${T.lg_mix}">👥</span>`:''}${ov?`<span class="mx" title="${T.lg_szok}">📏</span>`:''}${marks}${narrow?'':`<span class="nm">${svcIcons(b)?svcIcons(b)+' ':''}${esc(names(b))}</span>`}</button>`;
+    return `<button class="${cls.join(' ')}" data-b="${b.id}" style="left:calc(var(--cw) * ${L});width:calc(var(--cw) * ${R-L})${half&&b._l>1?`;top:${6+b._l*23}px`:''}" aria-label="${al?`⚠ ${T.alerts}: `:''}${mx?`👥 ${T.lg_mix}: `:''}${ov?`📏 ${T.lg_szok}: `:''}${esc(names(b))}, ${fmt(b.start)} – ${fmt(b.end)}">${al?'<span class="ax">⚠</span>':''}${mx?`<span class="mx" title="${T.lg_mix}">👥</span>`:''}${ov?`<span class="mx" title="${T.lg_szok}">📏</span>`:''}${marks}${narrow?'':`<span class="nm">${svcIcons(b)?svcIcons(b)+' ':''}${esc(names(b))}</span>`}</button>`;
   }).join('');
 }
 
@@ -1424,15 +1470,12 @@ function nbManual(){
   const go=(fams,sz)=>{const parts=[{cage:c.id,idx}];nb.opt={parts,tier:partTier(parts),shared:idx.length>1,manual:true,mix:fams,size:!!sz};nb.step=2;render();window.scrollTo(0,0)};
   const res=placeCheck(c,sizes,famKey,nb.s,nb.e,null,lone,[]);
   if(!res.r){go([]);return}
-  if(res.offer&&res.size){
-    const subj=andJoin(nbLabels().map((l,i)=>`${l} (${T.sl[sizes[i]]||sizes[i]})`));
-    mixPending={q:sizeQuestion(subj,c.id),yes:T.sz_yes,run:()=>go([],true)};
-    box.innerHTML=warnBox([{pre:'',size:true}]);box.scrollIntoView({block:'nearest'});return;
-  }
   if(res.offer){
     const f=nb.client&&famById(nb.client);
-    mixPending={q:mixQuestion(andJoin(nbLabels()),f?esc(f.name):T.new_fam,c.id,famKey,nb.s,nb.e,null),run:()=>go(res.fams)};
-    box.innerHTML=mixBox();box.scrollIntoView({block:'nearest'});return;
+    const movers=nbPicked().map(p=>({name:p.name,size:p.size})).concat(Array.from({length:nb.nNew},(_,i)=>({name:nb.news[i].name||T.new_n(sp,i+1),size:sizes[nbPicked().length+i]})));
+    const items=[{pre:'',size:res.size,fam:res.fam}];
+    mixPending={q:offerQuestion(movers,andJoin(nbLabels()),f?esc(f.name):T.new_fam,c,famKey,nb.s,nb.e,null,res),yes:yesLabel(items),run:()=>go(res.fams,res.size)};
+    box.innerHTML=warnBox(items);box.scrollIntoView({block:'nearest'});return;
   }
   box.innerHTML=`<div class="err">${res.r==='m_alone'?`<b>${T.m_alone}.</b>`:T[res.r]+'.'}</div>`;
 }
@@ -1500,7 +1543,7 @@ async function nbSave(){
     for(const p of nb.opt.parts){
       const zs=p.idx.map(i=>sizes[i]),lone=p.idx.some(i=>lones[i]);
       const r=why(CAGE[p.cage],zs,famKey,nb.s,nb.e,pend,null,lone,nb.opt.manual?(nb.opt.mix||[]):'strict',!!(nb.opt.manual&&nb.opt.size));
-      if(r){box.innerHTML=`<div class="err">${r==='m_alone'?`<b>${T.m_alone}.</b> ${T.al_back}`:r==='m_size'||r==='m_solo'?`${T[r]}. ${T.al_back}`:T.nb_changed}</div>`;box.scrollIntoView({block:'center'});return}
+      if(r){box.innerHTML=`<div class="err">${r==='m_alone'?`<b>${T.m_alone}.</b> ${T.al_back}`:r==='m_size'||r==='m_pair'?`${T[r]}. ${T.al_back}`:T.nb_changed}</div>`;box.scrollIntoView({block:'center'});return}
       pend.push({cage:p.cage,fam:famKey,start:nb.s,end:nb.e,sizes:zs,lone});
     }
     const fam=nb.client||Store.addFamily(nb.fname,nb.phone);
@@ -1628,7 +1671,7 @@ function openStay(id,edit){
      <dl><dt>${T.food}</dt><dd>${esc(d.food)||'—'}</dd><dt>${T.meds}</dt><dd>${d.meds?`<b class="warnt">${esc(d.meds)}</b>${medInfo(d).chip||medInfo(d).label?`<br>${medChip(medInfo(d))}`:''}`:T.none}</dd><dt>${T.notes}</dt><dd>${esc(d.notes)||'—'}</dd>
      <dt>${T.obs}</dt><dd>${op.length?op.map(i=>`<b class="${issueRed(i)?'badt':'warnt'}">${obsLine(i)||T.obs_tags.other} · ${T.day_n(issueDay(i))}</b>`).join('<br>'):o.length?`${obsLine(o[0])} <span class="hint">· ${fmtAt(o[0].at)}${o.length>1?` · +${o.length-1}`:''}</span>`:'—'}</dd></dl>
      ${svcFor(c.sp).map(s=>{const on=b[s.k].includes(d.id);return `<div class="grow"><span class="flab">${s.icon} ${T[s.k]}</span><div class="seg">${[0,1].map(v=>`<button type="button" data-act="svc" data-s="${s.k}" data-b2="${b.id}" data-p="${d.id}" data-v="${v}" aria-pressed="${on===!!v}">${v?T.yes:T.no}</button>`).join('')}</div></div>`}).join('')}</div>`}).join('')}
-   <div class="moverow"><label class="flab" for="mv">${T.move_to}</label>${others.length?`<select id="mv">${others.map(x=>`<option value="${x.id}">${cname(x)}${x.res?` · ${x.res}`:''}${x.tier===4?` · ${T.t4}`:''}${ps.length>x.normal?` · ${T.t5}`:''}${x._mx.offer?` · ⚠ ${x._mx.size?T.sz_tag:T.mix_tag}`:''}</option>`).join('')}</select><button class="btn blue sm" type="button" data-act="domove" data-b2="${b.id}">${T.move}</button>`:`<span class="hint">${T.no_other}</span>`}</div>
+   <div class="moverow"><label class="flab" for="mv">${T.move_to}</label>${others.length?`<select id="mv">${others.map(x=>`<option value="${x.id}">${cname(x)}${x.res?` · ${x.res}`:''}${x.tier===4?` · ${T.t4}`:''}${ps.length>x.normal?` · ${T.t5}`:''}${x._mx.offer?` · ⚠ ${[x._mx.size&&T.sz_tag,x._mx.fam&&T.mix_tag].filter(Boolean).join(' · ')}`:''}</option>`).join('')}</select><button class="btn blue sm" type="button" data-act="domove" data-b2="${b.id}">${T.move}</button>`:`<span class="hint">${T.no_other}</span>`}</div>
    <div id="mvx"></div>
    <div class="actions" id="cx"><button class="btn blue" type="button" data-act="editstay" data-b2="${b.id}">${T.edit_stay}</button><button class="btn danger" type="button" data-act="askcancel" data-b2="${b.id}">${T.cancel_stay}</button></div>`,'b:'+b.id);
 }
@@ -1641,13 +1684,12 @@ function saveStay(id){
   const chk=targets.map(t=>({t,x:placeCheck(CAGE[t.cage],bSizes(t),t.fam,s,e,t.id,bLone(t),t.mix||[],!!t.sizeOk)}));
   const bad=chk.filter(c=>c.x.r&&!c.x.offer);
   if(bad.length){box.innerHTML=`<div class="err">${bad.map(c=>`<b>${esc(names(c.t))}</b> (${cname(c.t.cage)}): ${T[c.x.r]}.`).join('<br>')}<br>${T.fix_hint}</div>`;return}
-  const commit=()=>{chk.forEach(c=>{const fr=c.x.offer&&!c.x.size?c.x.fams:[];Store.setDates(c.t.id,s,e,keepMix(c.t,c.t.cage,s,e,fr),fr.length>0,!!(c.x.offer&&c.x.size))});toast(T.stay_saved);openStay(id);render()};
+  const commit=()=>{chk.forEach(c=>{const fr=c.x.offer?c.x.fams:[];Store.setDates(c.t.id,s,e,keepMix(c.t,c.t.cage,s,e,fr),fr.length>0,!!(c.x.offer&&c.x.size))});toast(T.stay_saved);openStay(id);render()};
   const offers=chk.filter(c=>c.x.offer);
   if(offers.length){
     /* size and family problems together → one yellow box and one confirmation */
-    const items=offers.map(c=>({pre:cname(c.t.cage),size:!!c.x.size}));
-    mixPending={q:offers.map(c=>c.x.size?sizeQuestion(bPetsSz(c.t),c.t.cage)
-      :mixQuestion(andJoin(bPets(c.t).map(p=>esc(p.name))),esc((famById(c.t.fam)||{name:'?'}).name),c.t.cage,c.t.fam,s,e,c.t.id)).join('<br>'),yes:yesLabel(items),run:commit};
+    const items=offers.map(c=>({pre:cname(c.t.cage),size:c.x.size,fam:c.x.fam}));
+    mixPending={q:offers.map(c=>offerQuestion(bPets(c.t),andJoin(bPets(c.t).map(p=>esc(p.name))),esc((famById(c.t.fam)||{name:'?'}).name),CAGE[c.t.cage],c.t.fam,s,e,c.t.id,c.x)).join('<br>'),yes:yesLabel(items),run:commit};
     box.innerHTML=warnBox(items);return;
   }
   commit();
@@ -1660,10 +1702,10 @@ function doMove(id,cage){
     /* never moved straight away: the stay opens with the yellow warning, then the confirmation */
     if(!$('#mvx'))openStay(id);
     const sel=$('#mv');if(sel&&[...sel.options].some(o=>o.value===cage))sel.value=cage;
-    mixPending=x.size
-      ?{q:sizeQuestion(bPetsSz(b),cage),yes:T.sz_yes,run:()=>commitMove(b,cage,[],true)}
-      :{q:mixQuestion(andJoin(bPets(b).map(p=>esc(p.name))),esc((famById(b.fam)||{name:'?'}).name),cage,b.fam,b.start,b.end,b.id),run:()=>commitMove(b,cage,x.fams)};
-    const box=$('#mvx');if(box){box.innerHTML=warnBox([{pre:cname(cage),size:!!x.size}]);box.scrollIntoView({block:'nearest'})}
+    const items=[{pre:cname(cage),size:x.size,fam:x.fam}];
+    mixPending={q:offerQuestion(bPets(b),andJoin(bPets(b).map(p=>esc(p.name))),esc((famById(b.fam)||{name:'?'}).name),CAGE[cage],b.fam,b.start,b.end,b.id,x),
+      yes:yesLabel(items),run:()=>commitMove(b,cage,x.fams,x.size)};
+    const box=$('#mvx');if(box){box.innerHTML=warnBox(items);box.scrollIntoView({block:'nearest'})}
     return false;
   }
   if(x.r){toast(T[x.r],true);return false}
@@ -1726,7 +1768,7 @@ function savePet(t){
   const tr=b=>why(CAGE[b.cage],bSizes(b),b.fam,b.start,b.end,[],b.id,bLone(b),b.mix||[],!!b.sizeOk);
   const tight=bookings.find(b=>b.pets.includes(id)&&b.end>TODAY&&tr(b));
   const tw=tight&&tr(tight);
-  if(tight)toast(tw==='m_alone'||tw==='m_solo'?`${T[tw]} (${cname(tight.cage)})`:T.size_warn(name,cname(tight.cage)),true);else toast(T.pet_saved);
+  if(tight)toast(tw==='m_alone'?`${T[tw]} (${cname(tight.cage)})`:T.size_warn(name,cname(tight.cage)),true);else toast(T.pet_saved);
   openPet(id,back);render();
 }
 
@@ -1794,9 +1836,9 @@ function dragOver(e){
   if(id!==drag.over){
     document.querySelectorAll('.crow.drop-ok,.crow.drop-bad,.crow.drop-mix').forEach(r=>r.classList.remove('drop-ok','drop-bad','drop-mix'));
     drag.over=id;
-    if(id){const r=canMove(drag.b,id),b=drag.b,x=r==='m_family'||r==='m_size'?placeCheck(CAGE[id],bSizes(b),b.fam,b.start,b.end,b.id,bLone(b),b.mix||[]):null;
+    if(id){const r=canMove(drag.b,id),b=drag.b,x=r==='m_family'||r==='m_size'||r==='m_pair'?placeCheck(CAGE[id],bSizes(b),b.fam,b.start,b.end,b.id,bLone(b),b.mix||[]):null;
       if(r==='m_same'){drag.tip.className='dragtip';drag.tip.textContent=T.drag_hint}
-      else if(x&&x.offer){row.classList.add('drop-mix');drag.tip.className='dragtip mix';drag.tip.textContent='⚠ '+(x.size?T.m_size:T.m_family)}
+      else if(x&&x.offer){row.classList.add('drop-mix');drag.tip.className='dragtip mix';drag.tip.textContent='⚠ '+[x.size&&T.sz_warn,x.fam&&T.m_family].filter(Boolean).join(' · ')}
       else if(x&&x.r){row.classList.add('drop-bad');drag.tip.className='dragtip bad';drag.tip.textContent=T[x.r]}
       else if(r){row.classList.add('drop-bad');drag.tip.className='dragtip bad';drag.tip.textContent=T[r]}
       else{row.classList.add('drop-ok');drag.tip.className='dragtip ok';drag.tip.textContent=T.drop_here(cname(id))}
